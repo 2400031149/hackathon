@@ -1,0 +1,275 @@
+:root {
+    --primary-color: #4CAF50; 
+    --primary-dark: #388E3C;
+    --accent-color: #FFC107; 
+    --background-color: #f4f7f6; 
+    --card-background: #FFFFFF;
+    --text-color: #333333;
+    --text-light: #666666;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 0.5em;
+}
+
+h1 { font-size: 2.2rem; color: var(--primary-dark); }
+h2 { font-size: 1.5rem; border-left: 4px solid var(--primary-color); padding-left: 10px; }
+h3 { font-size: 1.2rem; color: var(--text-light); }
+p { color: var(--text-light); }
+
+.screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.screen.active {
+    display: block; 
+    opacity: 1;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.screen.active > * {
+    animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+
+#login-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    text-align: center;
+    background: var(--card-background);
+    padding: 3rem 4rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.login-container h1 {
+    margin-bottom: 1rem;
+}
+
+.login-container p {
+    margin-bottom: 2rem;
+}
+
+.login-container button {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#login-as-admin {
+    background-color: #555;
+}
+#login-as-admin:hover {
+    background-color: #333;
+}
+
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.card {
+    background-color: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Dashboard Layout --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+    margin-bottom: 1rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+    padding: 0 2rem 2rem;
+}
+
+
+#log-food-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+#log-food-form input[type="text"] { flex-grow: 2; margin: 0; }
+#log-food-form input[type="number"] { flex-grow: 1; margin: 0; }
+#log-food-form button { margin: 0; }
+
+
+#daily-log-list ul {
+    list-style-type: none;
+}
+
+#daily-log-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+#daily-log-list li:last-child {
+    border-bottom: none;
+}
+#daily-log-list li span {
+    font-weight: 600;
+}
+
+
+.nutrient-bars {
+    margin-top: 1rem;
+}
+.nutrient-item {
+    margin-bottom: 1rem;
+}
+.nutrient-item .info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.nutrient-bar-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    height: 12px;
+}
+.nutrient-bar-progress {
+    background-color: var(--primary-color);
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 0.5s ease-in-out;
+}
+.nutrient-bar-progress.high {
+    background-color: var(--accent-color); 
+}
+
+
+#recommendation-content p {
+    font-style: italic;
+    color: var(--primary-dark);
+}
+
+#user-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+#user-data-table th, #user-data-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#user-data-table thead {
+    background-color: #f9f9f9;
+}
+
+#user-data-table th {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+#user-data-table tbody tr:hover {
+    background-color: #f1f8e9;
+}
+
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    #log-food-form {
+        flex-direction: column;
+    }
+
+    .login-container {
+        padding: 2rem;
+        margin: 1rem;
+    }
+}

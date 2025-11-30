@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack - Balanced Diet Solution</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <h1>Welcome to NutriTrack </h1>
+            <p>Your personal guide to a balanced diet.</p>
+            <button id="login-as-user">Login as User (Manideep)</button>
+            <button id="login-as-admin">Login as Admin</button>
+        </div>
+    </div>
+            <button id="back-to-login">Back to Login</button>
+        </div>
+
+    </div>
+    <div id="user-dashboard" class="screen">
+        <header>
+            <h1>Hi User, Let's track your day!</h1>
+            <button id="logout-user">Logout</button>
+        </header>
+        <main class="dashboard-grid">
+            <div class="card" id="food-logger">
+                <h2>Log Your Meal </h2>
+                <form id="log-food-form">
+                    <input type="text" id="food-name-input" placeholder="e.g., Apple" list="food-options" required>
+                    <datalist id="food-options"></datalist>
+                    <input type="number" id="food-quantity-input" placeholder="Quantity (e.g., 1)" min="1" required>
+                    <button type="submit">Add Food</button>
+                </form>
+                <div id="daily-log-list">
+                    <h3>Today's Log:</h3>
+                    <ul></ul>
+                </div>
+            </div>
+
+            <div class="card" id="nutrient-summary">
+                <h2>Today's Nutrient Intake </h2>
+                <div class="nutrient-bars">
+                    </div>
+            </div>
+
+            <div class="card" id="recommendations">
+                <h2>Recommendations & Insights </h2>
+                <div id="recommendation-content">
+                    <p>Log a food item to get started!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="admin-dashboard" class="screen">
+        <header>
+            <h1>Admin Dashboard</h1>
+            <button id="logout-admin">Logout</button>
+        </header>
+        <main class="dashboard-grid">
+            <div class="card">
+                <h2>User Health Overview </h2>
+                <table id="user-data-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Calories (Goal %)</th>
+                            <th>Common Deficit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Manideep</td>
+                            <td>75%</td>
+                            <td>Iron</td>
+                        </tr>
+                        <tr>
+                            <td>Sandeep</td>
+                            <td>110%</td>
+                            <td>-</td>
+                        </tr>
+                         <tr>
+                            <td>Harsha</td>
+                            <td>60%</td>
+                            <td>Vitamin D</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Manage Nutritional Data </h2>
+                <p>Add a new food to the database.</p>
+                <form id="add-food-form" class="admin-form">
+                    <input type="text" placeholder="Food Name">
+                    <input type="number" placeholder="Calories">
+                    <input type="number" placeholder="Protein (g)">
+                    <button type="submit">Add Food (Demo)</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
